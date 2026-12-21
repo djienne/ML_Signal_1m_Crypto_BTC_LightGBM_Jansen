@@ -9,7 +9,9 @@ services:
       dockerfile: Dockerfile.freqtrade
     restart: unless-stopped
     container_name: lgbm_trader
+    entrypoint: ["python", "-B", "/opt/fleet/warm_candles.py"]
     volumes:
+      - ../../HELPERS/freqtrade:/opt/fleet:ro
       - ./user_data:/freqtrade/user_data
       - ./shared:/freqtrade/shared
       - ../src:/freqtrade/src:ro
